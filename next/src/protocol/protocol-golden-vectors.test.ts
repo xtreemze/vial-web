@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import fixture from "./fixtures/configurator-protocol-v1-vectors.json" with { type: "json" };
 import {
   decodeRgbProfileCapabilities,

@@ -1,3 +1,4 @@
+import { Button } from "@ui-sdk/react/button";
 import { type ReactNode, useId } from "react";
 
 import type { RgbProfileEditorController } from "./device/rgb-profile-editor-controller.ts";
@@ -51,34 +52,34 @@ function OperationFeedback(props: OperationFeedbackProps): ReactNode {
 function EditorActions(props: EditorActionsProps): ReactNode {
   return (
     <div className="editor-actions">
-      <button
+      <Button
         type="button"
         disabled={props.state.busy}
         onClick={props.state.onPreview}
       >
         Preview
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         disabled={props.state.busy}
         onClick={props.state.onCancelPreview}
       >
         Cancel preview
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         disabled={props.state.busy}
         onClick={props.state.onApply}
       >
         Apply
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         disabled={props.state.busy}
         onClick={props.state.onSave}
       >
         Save to keyboard
-      </button>
+      </Button>
     </div>
   );
 }

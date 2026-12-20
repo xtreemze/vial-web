@@ -6,7 +6,7 @@ This document defines the migration boundary tracked by issue #10. It is intenti
 
 The next-generation browser client should:
 
-- use a browser-native React + strict TypeScript + Vite application;
+- use a browser-native React + strict TypeScript + Vite+ application with UI SDK controls;
 - keep UI rendering, keyboard domain logic, protocol codecs, and HID transport separate;
 - use WebHID only in the browser transport layer;
 - preserve standard Vial behavior and xtreemze protocol compatibility;

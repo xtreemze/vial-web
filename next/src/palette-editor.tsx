@@ -1,3 +1,4 @@
+import { Button } from "@ui-sdk/react/button";
 import {
   type ChangeEvent,
   type ReactNode,
@@ -130,14 +131,14 @@ export function PaletteEditor({
           />{" "}
           Replace existing assigned profiles
         </label>
-        <button
+        <Button
           type="button"
           onClick={(): void => {
             void run(generate);
           }}
         >
           Generate palette
-        </button>
+        </Button>
         <label htmlFor={documentId}>
           Portable palette JSON (copy to export; remove entries to preserve
           exceptions)
@@ -152,7 +153,7 @@ export function PaletteEditor({
             setPlan(null);
           }}
         />
-        <button
+        <Button
           type="button"
           onClick={(): void => {
             void run(async (): Promise<void> => {
@@ -170,7 +171,7 @@ export function PaletteEditor({
           }}
         >
           Validate import
-        </button>
+        </Button>
       </fieldset>
       {plan && (
         <details>
@@ -205,7 +206,7 @@ export function PaletteEditor({
         </details>
       )}
       <div className="palette-actions">
-        <button
+        <Button
           type="button"
           disabled={busy || !plan || previous !== null}
           onClick={(): void => {
@@ -234,8 +235,8 @@ export function PaletteEditor({
           }}
         >
           Preview on keyboard
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           disabled={!canCancel}
           onClick={(): void => {
@@ -243,8 +244,8 @@ export function PaletteEditor({
           }}
         >
           Cancel pending writes
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           disabled={busy || !previous}
           onClick={(): void => {
@@ -257,8 +258,8 @@ export function PaletteEditor({
           }}
         >
           Restore previous
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           disabled={busy || !previous}
           onClick={(): void => {
@@ -273,7 +274,7 @@ export function PaletteEditor({
           }}
         >
           Save permanently
-        </button>
+        </Button>
       </div>
     </section>
   );
