@@ -59,7 +59,7 @@ class RgbProfileClient {
     return transactDecoded(
       this.#transport,
       getRgbProfileRequest(scope, index),
-      decodeRgbProfile,
+      (response) => decodeRgbProfile(response, scope, index),
     );
   }
 
