@@ -8,11 +8,11 @@ The client is intentionally isolated from the existing Qt/Python/Emscripten prod
 
 - React 19.3
 - strict TypeScript 7
-- Vite 8
+- Vite+ 1.11.1 for development, builds and tests
 - Tailwind CSS 4.3
-- Vitest 5 + Testing Library
+- Vite+ test runner (Vitest 5) and Testing Library
 - pnpm workspace tooling
-- React Aria Components selected as the accessible primitive layer; direct imports are temporarily blocked by #20 while its current declarations fail strict TypeScript 7 library checks
+- UI SDK Core and React for accessible controls, with native range inputs and text areas.
 
 ## Commands
 
@@ -20,7 +20,7 @@ From the repository root:
 
 ```sh
 corepack enable
-corepack prepare pnpm@12.5.1 --activate
+corepack prepare pnpm@12.30.1 --activate
 pnpm install --frozen-lockfile
 pnpm --dir next typecheck
 pnpm --dir next test

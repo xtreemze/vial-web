@@ -1,3 +1,4 @@
+import { Button } from "@ui-sdk/react/button";
 import { PaletteEditor } from "./palette-editor.tsx";
 import { type ReactNode, useId, useState, useSyncExternalStore } from "react";
 
@@ -128,13 +129,13 @@ export function App({ controller }: AppProps): ReactNode {
               {detail}
             </p>
           </div>
-          <button
+          <Button
             className="connect-button"
             type="submit"
             disabled={actionDisabled}
           >
             {actionLabel}
-          </button>
+          </Button>
         </form>
 
         <section aria-labelledby={capabilityTitleId}>
