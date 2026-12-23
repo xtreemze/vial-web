@@ -5,6 +5,7 @@ import {
   decodeUint16,
   encodeUint16,
   frame,
+  ProtocolCodecError,
   readByte,
 } from "./protocol-core.ts";
 
@@ -80,8 +81,15 @@ function getProfileRequest(scope: RgbProfileScope, index: number): Uint8Array {
   return frame(COMMAND, OP.getProfile, [scope, assertByte("index", index)]);
 }
 
-function decodeProfile(response: Uint8Array): RgbProfile {
+function decodeProfile(
+  response: Uint8Array,
+  scope: RgbProfileScope,
+  index: number,
+): RgbProfile {
   assertAcknowledged(response, COMMAND, OP.getProfile, 9);
+  if (response[2] !== scope || response[3] !== index) {
+    throw new ProtocolCodecError("RGB profile response does not match the requested scope and index");
+  }
   return {
     mode: readByte(response, 4, "mode"),
     hue: readByte(response, 5, "hue"),

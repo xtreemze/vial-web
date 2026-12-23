@@ -48,6 +48,12 @@ import {
 } from "./halcyon-display-codec.ts";
 
 describe("RGB profile protocol v1", () => {
+  it("rejects RGB profile replies for a different scope or index", () => {
+    const reply = Uint8Array.of(0xf0, 0x02, 1, 2, 7, 8, 9, 10, 11);
+    expect(() => decodeRgbProfile(reply, 3, 2)).toThrow(ProtocolCodecError);
+    expect(() => decodeRgbProfile(reply, 1, 3)).toThrow(ProtocolCodecError);
+  });
+
   it("matches the firmware command and operation vectors", () => {
     expect(RGB_PROFILE_COMMAND).toBe(0xf0);
     expect(RGB_PROFILE_OPERATIONS).toEqual({
@@ -102,7 +108,7 @@ describe("RGB profile protocol v1", () => {
       precedenceVersion: 1,
     });
     expect(
-      decodeRgbProfile(Uint8Array.of(0xf0, 0x02, 1, 2, 7, 8, 9, 10, 11)),
+      decodeRgbProfile(Uint8Array.of(0xf0, 0x02, 1, 2, 7, 8, 9, 10, 11), 1, 2),
     ).toEqual({
       mode: 7,
       hue: 8,
@@ -283,7 +289,7 @@ describe("protocol validation", () => {
       decodeHalcyonDisplayCapabilities(Uint8Array.of(0xf2, 0x01, 1)),
     ).toThrow(ProtocolCodecError);
     expect(() =>
-      decodeRgbProfile(Uint8Array.of(0xf1, 0x02, 1, 2, 3, 4, 5, 6, 7)),
+      decodeRgbProfile(Uint8Array.of(0xf1, 0x02, 1, 2, 3, 4, 5, 6, 7), 1, 2),
     ).toThrow(ProtocolCodecError);
   });
 
